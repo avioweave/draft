@@ -1,0 +1,37 @@
+{
+  "name": "@avioweave/draft",
+  "version": "0.1.0",
+  "description": "AvioWeave Draft: plain-language .draft.md requirement specs, compiled once (never interpreted at runtime) into real Shuttle .shuttle.json scripts + tests, validated against Shuttle's own real validateScript(). Part of the AvioWeave family.",
+  "type": "module",
+  "bin": {
+    "draft-compile": "bin/compile.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "compile:mailbox-poller": "node bin/compile.mjs specs/mailbox-poller.draft.md"
+  },
+  "files": [
+    "bin/",
+    "docs/",
+    "vendor/",
+    "specs/",
+    "compiled/",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "avioweave",
+    "draft",
+    "shuttle",
+    "llm-compiler",
+    "spec-driven",
+    "compile-once"
+  ],
+  "author": "Lewis Moten",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/avioweave/draft.git"
+  },
+  "private": true
+}

@@ -1,0 +1,22 @@
+{
+  "shuttleVersion": "0.1",
+  "metadata": {
+    "name": "mailbox-poller",
+    "version": "1.0.0",
+    "author": "Lewis Moten",
+    "description": "Checks a same-sim mail service for new mail on a poll loop, cooperatively widening its own poll interval 8x whenever the host signals it is under load.",
+    "targetEngineLevel": 1
+  },
+  "features": {
+    "object-messaging-same-sim": "required",
+    "persistent-storage": "optional"
+  },
+  "budget": {
+    "cpuMsPerTick": 1,
+    "memoryKB": 32,
+    "tickHz": 10
+  },
+  "language": "shuttle-js-subset@1",
+  "lowPower": { "optIn": true, "pollMultiplier": 8 },
+  "script": "shuttle.on('tick', () => { const lastSeen = shuttle.features.has('persistent-storage') ? shuttle.storage.get('lastMailId') : null; const reply = shuttle.messaging.sameSim.request('mail-service', { type: 'check-mail', since: lastSeen }); if (reply && reply.ok && reply.newMail && reply.newMail.length > 0) { shuttle.state.hasMail = true; const newestId = reply.newMail[reply.newMail.length - 1].id; if (shuttle.features.has('persistent-storage')) { shuttle.storage.set('lastMailId', newestId); } } });"
+}
